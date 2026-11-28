@@ -1,0 +1,15 @@
+# Ambiente virtuale e file temporanei Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Segreti e variabili d'ambiente (password DB, chiavi JWT)
+.env
+.env.local
+
+# Editor e sistema operativo
+.vscode/
+.idea/
+.DS_Store
