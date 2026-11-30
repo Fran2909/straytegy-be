@@ -1,6 +1,8 @@
-fastapi[standard]
-sqlalchemy
-psycopg[binary]
-python-dotenv
-pytest
-httpx
+fastapi[standard]>=0.115
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+pydantic[email]>=2.0
+pwdlib[argon2]>=0.2
+pytest>=8.0
+httpx>=0.27
