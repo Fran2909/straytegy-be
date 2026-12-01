@@ -52,3 +52,11 @@ class Utente(BaseModel):
 
 class UtenteAdminRisposta(Utente):
     codice_fiscale: str
+
+class LoginRichiesta(BaseModel):
+    username: str
+    password: str
+    
+class TokenRisposta(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
