@@ -46,7 +46,7 @@ def crea_ente(dati: EnteNuovo, db: Session) -> UtenteDB:
 
 
 def autentica_utente(dati: LoginRichiesta, db: Session) -> UtenteDB:
-    utente = db.scalar(select(UtenteDB).where(UtenteDB.username == dati.username))
+    utente = db.scalar(select(UtenteDB).where(UtenteDB.email == dati.email))
     if utente is None or not password_giusta(dati.password, utente.password_hash):
         return None
     return utente

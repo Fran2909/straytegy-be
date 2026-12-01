@@ -54,8 +54,14 @@ class UtenteAdminRisposta(Utente):
     codice_fiscale: str
 
 class LoginRichiesta(BaseModel):
-    username: str
+    email: EmailStr
     password: str
+    
+    @field_validator("email", mode="before")
+    @classmethod
+    def email_in_minuscolo(cls, valore: object) -> object:
+        return valore.strip().lower() if isinstance(valore, str) else valore
+
     
 class TokenRisposta(BaseModel):
     access_token: str
