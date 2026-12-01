@@ -1,8 +1,9 @@
 from fastapi import FastAPI
-from app.rotte import auth
+from app.rotte import admin, auth
 
 app = FastAPI(title="Straytegy API")
 app.include_router(auth.router)
+app.include_router(admin.router)
 
 @app.get("/")
 def read_root() -> dict[str,str]:
