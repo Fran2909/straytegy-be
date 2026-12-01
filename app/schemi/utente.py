@@ -6,26 +6,26 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 Ruolo = Literal["admin", "ente", "cittadino"]
 Stato = Literal["attivo", "sospeso"]
 
-class CittadinoNuovo(BaseModel):
-    codice_fiscale: str = Field(pattern=r"^[A-Z0-9]{16}$")
+class _UtenteNuovoBase(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8)
-    username: str = Field(min_length=3, max_length=50)
     
-    @field_validator("codice_fiscale", mode="before")
+    @field_validator("codice_fiscale", mode="before", check_fields=False)
     @classmethod
-    def cf_in_maiuscolo(cls, valore: str):
-        return valore.strip().upper()
+    def cf_in_maiuscolo(cls, valore: object) -> object:
+        return valore.strip().upper() if isinstance(valore, str) else valore
     
     @field_validator("email", mode="before")
     @classmethod
-    def email_in_minuscolo(cls, valore:str):
-        return valore.strip().lower()
+    def email_in_minuscolo(cls, valore: object) -> object:
+        return valore.strip().lower() if isinstance(valore, str) else valore
 
-class EnteNuovo(BaseModel):
+class CittadinoNuovo(_UtenteNuovoBase):
+    codice_fiscale: str = Field(pattern=r"^[A-Z0-9]{16}$")
+    username: str = Field(min_length=3, max_length=50)
+    
+class EnteNuovo(_UtenteNuovoBase):
     codice_fiscale: str = Field(pattern=r"^[0-9]{11}|[A-Z0-9]{16}$")
-    email: EmailStr
-    password: str = Field(min_length=8)
     ragione_sociale: str = Field(min_length=2, max_length=50)
     
     @field_validator("codice_fiscale", mode="before")
