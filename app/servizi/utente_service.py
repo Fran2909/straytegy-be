@@ -2,7 +2,6 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.sicurezza import calcola_hash
-from app.db.database import get_db
 from app.modelli.utente import UtenteDB
 from app.schemi.utente import CittadinoNuovo, EnteNuovo
 

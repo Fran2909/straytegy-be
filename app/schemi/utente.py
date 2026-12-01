@@ -25,8 +25,8 @@ class CittadinoNuovo(_UtenteNuovoBase):
     username: str = Field(min_length=3, max_length=50)
     
 class EnteNuovo(_UtenteNuovoBase):
-    codice_fiscale: str = Field(pattern=r"^[0-9]{11}|[A-Z0-9]{16}$")
-    ragione_sociale: str = Field(min_length=2, max_length=50)
+    codice_fiscale: str = Field(pattern=r"^([0-9]{11}|[A-Z0-9]{16})$")
+    ragione_sociale: str = Field(min_length=2, max_length=150)
     
     @field_validator("codice_fiscale", mode="before")
     @classmethod
