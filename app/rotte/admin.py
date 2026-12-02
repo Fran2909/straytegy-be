@@ -10,7 +10,7 @@ from app.core.sicurezza import richiedi_admin
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
-@router.post("/ente", status_code=status.HTTP_201_CREATED)
+@router.post("/enti", status_code=status.HTTP_201_CREATED)
 def registra_ente(dati: EnteNuovo, db: Session = Depends(get_db), _admin: UtenteDB = Depends(richiedi_admin)) -> Utente:
     try:
         return utente_service.crea_ente(dati,db)
