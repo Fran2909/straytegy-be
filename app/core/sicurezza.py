@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.db.database import get_db
 from app.modelli.utente import UtenteDB
-
+from app.core.config import JWT_SECRET
 
 password_hash = PasswordHash.recommended()
 
@@ -21,16 +21,14 @@ def calcola_hash(password: str) -> str:
 def password_giusta(password: str, impronta: str) -> bool:
     return password_hash.verify(password,impronta)
 
-load_dotenv(Path(__file__).parent / ".env")
-JWT_SECRET = os.environ.get("JWT_SECRET")
+
 if not JWT_SECRET:
     raise RuntimeError("JWT_SECRET mancante!")
 
-def crea_token_accesso(id: int, ruolo: str) -> str:
+def crea_token_accesso(id: int) -> str:
     scadenza = datetime.now(timezone.utc) + timedelta(minutes=60)
     dati = {
         "sub": str(id),
-        "ruolo": ruolo,
         "exp": scadenza,
     }
     return jwt.encode(dati, JWT_SECRET, algorithm="HS256")
@@ -42,9 +40,9 @@ def utente_corrente(header: HTTPAuthorizationCredentials | None = Depends(contro
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Manca il token!")
     
     try:
-        dati = jwt.decode(header.credentials, JWT_SECRET, algorithms=["HS256"])
+        dati = jwt.decode(header.credentials, JWT_SECRET, algorithms=["HS256"], options={"require":["exp","sub"]})
         utente = db.get(UtenteDB, int(dati["sub"]))
-    except jwt.InvalidTokenError:
+    except (jwt.InvalidTokenError, ValueError):
         utente = None
     
     if utente is None:
