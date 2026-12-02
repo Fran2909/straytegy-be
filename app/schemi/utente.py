@@ -8,7 +8,7 @@ Stato = Literal["attivo", "sospeso"]
 
 class _UtenteNuovoBase(BaseModel):
     email: EmailStr
-    password: str = Field(min_length=8)
+    password: str = Field(min_length=8, max_length=128)
     
     @field_validator("codice_fiscale", mode="before", check_fields=False)
     @classmethod
@@ -27,16 +27,6 @@ class CittadinoNuovo(_UtenteNuovoBase):
 class EnteNuovo(_UtenteNuovoBase):
     codice_fiscale: str = Field(pattern=r"^([0-9]{11}|[A-Z0-9]{16})$")
     ragione_sociale: str = Field(min_length=2, max_length=150)
-    
-    @field_validator("codice_fiscale", mode="before")
-    @classmethod
-    def cf_in_maiuscolo(cls, valore: str):
-        return valore.strip().upper()
-    
-    @field_validator("email", mode="before")
-    @classmethod
-    def email_in_minuscolo(cls, valore:str):
-        return valore.strip().lower()
 
 class UtenteStatoAggiorna(BaseModel):
     stato: Stato
@@ -55,7 +45,7 @@ class UtenteAdminRisposta(Utente):
 
 class LoginRichiesta(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(max_length=128)
     
     @field_validator("email", mode="before")
     @classmethod
