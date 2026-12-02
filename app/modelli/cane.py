@@ -20,10 +20,10 @@ class CaneDB(Base):
     data_inserimento: Mapped[datetime] = mapped_column(server_default=func.now())
     id_ente: Mapped[int] = mapped_column(ForeignKey("utenti.id"))
 
-@property
-def lat(self) -> float:
-    return to_shape(self.ultima_posizione).y
+    @property
+    def lat(self) -> float:
+        return to_shape(self.ultima_posizione).y
 
-@property
-def lon(self) -> float:
-    return to_shape(self.ultima_posizione).x
+    @property
+    def lon(self) -> float:
+        return to_shape(self.ultima_posizione).x

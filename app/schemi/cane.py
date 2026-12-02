@@ -20,7 +20,7 @@ class CaneAggiorna(BaseModel):
     stato_attuale: StatoCane | None
     lat: float | None = Field(ge=-90, le=90)
     lon: float | None = Field(ge=-180, le=180)
-    descrizione | None = str = Field(min_length=3, max_length=1000)
+    descrizione: str | None = Field(min_length=3, max_length=1000)
     foto_url: str | None = None
     note_sanitarie: str | None = None
     
