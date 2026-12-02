@@ -6,8 +6,8 @@ from pydantic import BaseModel, Field, model_validator, ConfigDict
 StatoCane = Literal["censito","cane_quartiere","non_piu_randagio"]
 
 class CaneNuovo(BaseModel):
-    codice_microchip: str = Field(pattern=r"^[0-9]{15}$")
-    stato_attuale: StatoCane
+    codice_microchip: str | None = Field(pattern=r"^[0-9]{15}$")
+    stato_attuale: StatoCane | None = None
     lat: float = Field(ge=-90, le=90)
     lon: float = Field(ge=-180, le=180)
     descrizione: str = Field(min_length=3, max_length=1000)

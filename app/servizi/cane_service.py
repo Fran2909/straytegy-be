@@ -9,7 +9,7 @@ from app.schemi.cane import CaneAggiorna, CaneNuovo
 def _punto_postgis(lat: float, lon: float) -> WKTElement:
     return WKTElement(f"POINT({lon} {lat})", srid=4326)
         
-def crea_cane(dati: CaneNuovo, db: Session, ente_id: int) -> CaneDB:
+def crea_cane(db: Session, dati: CaneNuovo, ente_id: int) -> CaneDB:
     
 
     nuovo_cane = CaneDB(
@@ -41,10 +41,10 @@ def lista_cani(db: Session, *, stato: str | None = None, lat: float | None = Non
         cani = cani.where(func.ST_DWithin(CaneDB.ultima_posizione, punto, raggio_metri))
     return list(db.scalars(cani).all())
 
-def info_cane(id: int, db: Session) -> CaneDB | None:
+def info_cane(db: Session, id: int) -> CaneDB | None:
     return db.get(CaneDB, id)
 
-def aggiorna_cane(cane: CaneDB, dati: CaneAggiorna, ente_id: int, db: Session)-> CaneDB:
+def aggiorna_cane(db: Session, cane: CaneDB, dati: CaneAggiorna, ente_id: int)-> CaneDB:
     # Estrae solo i campi davvero inviati nel JSON, ignorando quelli omessi (PATCH)
     campi = dati.model_dump(exclude_unset=True)
 

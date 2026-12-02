@@ -23,7 +23,7 @@ CREATE TABLE cani (
     descrizione TEXT NOT NULL,
     foto_url TEXT,
     note_sanitarie TEXT,
-    data_inserimento NOT NULL TIMESTAMPTZ DEFAULT NOW(),
+    data_inserimento TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     id_ente INTEGER NOT NULL REFERENCES utenti(id)
 );
 
