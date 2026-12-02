@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.sicurezza import crea_token_accesso, password_giusta, utente_corrente
+from app.core.sicurezza import crea_token_accesso, utente_corrente
 from app.db.database import get_db
 from app.modelli.utente import UtenteDB
 from app.schemi.utente import CittadinoNuovo, LoginRichiesta, TokenRisposta, Utente
@@ -23,9 +23,6 @@ def login(dati: LoginRichiesta, db: Session = Depends(get_db)) -> TokenRisposta:
     utente = utente_service.autentica_utente(dati,db)
     
     if utente is None:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Email o password sbagliati")
-    
-    if not password_giusta(dati.password, utente.password_hash):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Email o password sbagliati")
     
     if utente.stato != "attivo":
