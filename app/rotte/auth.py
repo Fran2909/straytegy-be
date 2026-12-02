@@ -31,7 +31,7 @@ def login(dati: LoginRichiesta, db: Session = Depends(get_db)) -> TokenRisposta:
     if utente.stato != "attivo":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account sospeso.")
 
-    return TokenRisposta(access_token=crea_token_accesso(utente.id, utente.ruolo))
+    return TokenRisposta(access_token=crea_token_accesso(utente.id))
 
 @router.get("/me")
 def profilo_personale(utente: UtenteDB = Depends(utente_corrente)) -> Utente:
