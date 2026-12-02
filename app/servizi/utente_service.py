@@ -1,11 +1,10 @@
-from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.core.sicurezza import calcola_hash, crea_token_accesso, password_giusta
+from app.core.sicurezza import calcola_hash, password_giusta
 from app.modelli.utente import UtenteDB
-from app.schemi.utente import CittadinoNuovo, EnteNuovo, LoginRichiesta, TokenRisposta
+from app.schemi.utente import CittadinoNuovo, EnteNuovo, LoginRichiesta
 
 
 def _crea_utente( db: Session, *, codice_fiscale: str, email:str, password: str, ruolo: str, username: str | None = None, ragione_sociale: str | None = None) -> UtenteDB:
@@ -45,7 +44,7 @@ def crea_ente(dati: EnteNuovo, db: Session) -> UtenteDB:
                         )
 
 
-def autentica_utente(dati: LoginRichiesta, db: Session) -> UtenteDB:
+def autentica_utente(dati: LoginRichiesta, db: Session) -> UtenteDB | None:
     utente = db.scalar(select(UtenteDB).where(UtenteDB.email == dati.email))
     if utente is None or not password_giusta(dati.password, utente.password_hash):
         return None
