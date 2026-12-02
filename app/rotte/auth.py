@@ -23,10 +23,10 @@ def login(dati: LoginRichiesta, db: Session = Depends(get_db)) -> TokenRisposta:
     utente = utente_service.autentica_utente(dati,db)
     
     if utente is None:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Username o password sbagliati")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Email o password sbagliati")
     
     if not password_giusta(dati.password, utente.password_hash):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Username o password sbagliati")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Email o password sbagliati")
     
     if utente.stato != "attivo":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account sospeso.")
