@@ -12,3 +12,19 @@ CREATE TABLE utenti (
     username TEXT UNIQUE,
     stato TEXT NOT NULL DEFAULT 'attivo' CHECK (stato IN ('attivo', 'sospeso'))
 );
+
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE cani (
+    id SERIAL PRIMARY KEY,
+    codice_microchip VARCHAR(15) NOT NULL UNIQUE CHECK (codice_microchip ~ '^[0-9]{15}$'),
+    stato_attuale TEXT NOT NULL DEFAULT 'censito' CHECK (stato_attuale IN ('censito', 'cane_quartiere', 'non_piu_randagio')),
+    ultima_posizione GEOGRAPHY(Point, 4326) NOT NULL,
+    descrizione TEXT NOT NULL,
+    foto_url TEXT,
+    note_sanitarie TEXT,
+    data_inserimento TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    id_ente INTEGER NOT NULL REFERENCES utenti(id)
+);
+
+CREATE INDEX idx_cani_ultima_posizione ON cani USING GIST (ultima_posizione);
