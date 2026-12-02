@@ -28,3 +28,28 @@ CREATE TABLE cani (
 );
 
 CREATE INDEX idx_cani_ultima_posizione ON cani USING GIST (ultima_posizione);
+
+CREATE TABLE segnalazioni (
+    id SERIAL PRIMARY KEY,
+    posizione GEOGRAPHY(Point, 4326),
+    indirizzo_manuale TEXT,
+    taglia TEXT NOT NULL CHECK (taglia IN ('piccola', 'media', 'grande')),
+    pelo TEXT NOT NULL CHECK (pelo IN ('corto', 'medio', 'lungo')),
+    colore TEXT NOT NULL CHECK (length(btrim(colore)) > 0),
+    descrizione_somatica TEXT,
+    livello_urgenza SMALLINT NOT NULL CHECK (livello_urgenza BETWEEN 1 AND 5),
+    foto_url TEXT,
+    stato_lavorazione TEXT NOT NULL DEFAULT 'nuova' CHECK (stato_lavorazione IN ('nuova', 'in_corso', 'risolta', 'rifiutata')),
+    riscontro_cittadino TEXT,
+    note_interne TEXT,
+    id_utente INTEGER NOT NULL REFERENCES utenti(id),
+    id_cane INTEGER REFERENCES cani(id),
+    id_ente INTEGER REFERENCES utenti(id),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CHECK (
+        posizione IS NOT NULL
+        OR (indirizzo_manuale IS NOT NULL AND length(btrim(indirizzo_manuale)) > 0)
+    )
+);
+
+CREATE INDEX idx_segnalazioni_posizione ON segnalazioni USING GIST (posizione);
