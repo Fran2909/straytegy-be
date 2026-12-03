@@ -43,8 +43,8 @@ CREATE TABLE segnalazioni (
     riscontro_cittadino TEXT,
     note_interne TEXT,
     id_utente INTEGER NOT NULL REFERENCES utenti(id),
-    id_cane INTEGER REFERENCES cani(id),
-    id_ente INTEGER REFERENCES utenti(id),
+    id_cane INTEGER REFERENCES cani(id) ON DELETE SET NULL,
+    id_ente INTEGER REFERENCES utenti(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CHECK (
         posizione IS NOT NULL

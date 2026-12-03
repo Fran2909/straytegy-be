@@ -34,11 +34,19 @@ def invia_segnalazione(dati: SegnalazioneNuova, db: Session = Depends(get_db), c
 
 
 @router.get("")
-def elenco_segnalazioni_dashboard(stato: StatoSegnalazione | None = None, urgenza_min: int | None = None, lat: float | None = None, lon: float | None = None, raggio_metri: float | None = None, db: Session = Depends(get_db), _utente: UtenteDB = Depends(richiedi_ente)) -> list[SegnalazioneEnte]:
+def elenco_segnalazioni_dashboard(
+    stato: StatoSegnalazione | None = None,
+    urgenza_min: int | None = Query(default=None, ge=1, le=5),
+    lat: float | None = Query(default=None, ge=-90, le=90),
+    lon: float | None = Query(default=None, ge=-180, le=180),
+    raggio_metri: float | None = Query(default=None, gt=0, le=50_000),
+    db: Session = Depends(get_db),
+    _utente: UtenteDB = Depends(richiedi_ente),
+) -> list[SegnalazioneEnte]:
     tutti_assenti = lat is None and lon is None and raggio_metri is None
     tutti_presenti = lat is not None and lon is not None and raggio_metri is not None
     if not (tutti_assenti or tutti_presenti):
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Per la ricerca geografica devi specificare lat, lon e raggio insieme")
+        raise HTTPException(status_code=422, detail="Per la ricerca geografica devi specificare lat, lon e raggio insieme")
 
     return segnalazione_service.lista_segnalazioni_ente(db, stato=stato, urgenza_min=urgenza_min, lat=lat, lon=lon, raggio_metri=raggio_metri)
 

@@ -2,7 +2,7 @@ from datetime import datetime
 
 from geoalchemy2 import Geography, WKBElement
 from geoalchemy2.shape import to_shape
-from sqlalchemy import ForeignKey, func
+from sqlalchemy import DateTime, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.database import Base
@@ -24,9 +24,9 @@ class SegnalazioneDB(Base):
     riscontro_cittadino: Mapped[str | None]
     note_interne: Mapped[str | None]
     id_utente: Mapped[int] = mapped_column(ForeignKey("utenti.id"))
-    id_cane: Mapped[int | None] = mapped_column(ForeignKey("cani.id"))
-    id_ente: Mapped[int | None] = mapped_column(ForeignKey("utenti.id"))
-    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    id_cane: Mapped[int | None] = mapped_column(ForeignKey("cani.id", ondelete="SET NULL"))
+    id_ente: Mapped[int | None] = mapped_column(ForeignKey("utenti.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     @property
     def lat(self) -> float | None:

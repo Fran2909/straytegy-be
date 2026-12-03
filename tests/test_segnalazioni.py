@@ -194,7 +194,9 @@ def test_flusso_completo_cittadino_ente_e_contatori_generali(client):
     assert upd.json()["id_cane"] == cane_id
 
     # Admin supervisiona (200 in GET) ma NON può processare (403 in PATCH)
-    assert len(client.get("/segnalazioni", headers=headers_admin).json()) == 1
+    res_admin = client.get("/segnalazioni", headers=headers_admin)
+    assert res_admin.status_code == 200
+    assert len(res_admin.json()) == 1
     assert (
         client.patch(
             f"/segnalazioni/{seg_id}",

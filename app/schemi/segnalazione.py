@@ -17,7 +17,7 @@ class SegnalazioneNuova(BaseModel):
     colore: str = Field(min_length=2, max_length=50)
     descrizione_somatica: str | None = Field(default=None, max_length=1000)
     livello_urgenza: int = Field(ge=1, le=5)
-    foto_url: str | None = None
+    foto_url: str | None = Field(default=None, max_length=500)
 
     @field_validator("indirizzo_manuale", "colore", "descrizione_somatica", mode="before")
     @classmethod
